@@ -93,7 +93,7 @@ class Foo extends ActiveQuery {
 }
 ~~~
 
-Thats all CoordinatesRecordTrait and CoordinatesQueryTrait can be reuse
+Thats all,  CoordinatesRecordTrait and CoordinatesQueryTrait can be reuse
 
 When you find records via Foo::find() , you can get latitude and longitude easily.
 
