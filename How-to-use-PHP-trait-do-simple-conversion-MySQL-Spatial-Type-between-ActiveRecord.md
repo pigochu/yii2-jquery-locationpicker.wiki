@@ -2,7 +2,7 @@ If you stored coordinates with MySQL Spatial Data Type like "Point" , but YII2 A
 
 Suppose you have a ActiveRecord class named "Foo"
 
-~~php
+~~~php
 class Foo extends ActiveRecord {
     // your code .............
 }
@@ -57,7 +57,7 @@ trait CoordinatesRecordTrait {
 
 2. create CoordinatesQueryTrait
 
-~~php
+~~~php
 <?php
 
 namespace common\models;
