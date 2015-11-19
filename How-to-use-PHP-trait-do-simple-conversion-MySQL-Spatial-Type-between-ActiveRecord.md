@@ -11,7 +11,7 @@ class Foo extends ActiveRecord {
 And Foo has a field named "coordinates" , In mysql real table also has a coordinates column and type is Point.
 
 
-### 1. First create CoordinatesTrait
+### 1. create CoordinatesTrait
 ~~~php
 <?php
 
