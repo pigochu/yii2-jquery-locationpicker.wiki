@@ -99,7 +99,7 @@ Thats all ... when you find records via Foo::find() , you can get latitude and l
 <?php
 
     // not use latlong()
-    $model1 = Foo::find()->latlong('coordinates')->where("id=:id" , ['id'=>$id])->one();
+    $model1 = Foo::find()->where("id=:id" , ['id'=>$id])->one();
     echo $model1->coordinates;
     // you will get mysql BLOB string
 
