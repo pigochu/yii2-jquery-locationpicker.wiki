@@ -113,6 +113,11 @@ When you find records via Foo::find() , you can get latitude and longitude easil
     // you can also get latitude and longitude directly
     var_dump($model2->latitude);
     var_dump($model2->longitude);
+
+    // save coordinates easily,too
+    $model2->coordinates = "26.040369020430944,120.5122790711639";
+    $model2->save();
+    // You do not need to do any conversion
 ~~~
 
 
