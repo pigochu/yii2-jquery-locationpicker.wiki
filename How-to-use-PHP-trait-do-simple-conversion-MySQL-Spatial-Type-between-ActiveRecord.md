@@ -96,7 +96,7 @@ class Foo extends ActiveRecord {
 
 Thats all ... when you find records via Foo::find() , you can get latitude and longitude easily.
 
-~~php
+~~~php
 <?php
 
     // not use latlong()
