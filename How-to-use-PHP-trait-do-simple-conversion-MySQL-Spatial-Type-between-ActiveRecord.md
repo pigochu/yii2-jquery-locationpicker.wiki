@@ -1,3 +1,17 @@
+If you stored coordinates with MySQL Spatial Data Type like "Point" , but YII2 ActiveRecord doesn't support MySQL Spatial Data , you can use my sample code to do this.
+
+Suppose you have a ActiveRecord class named "Foo"
+
+~~php
+class Foo extends ActiveRecord {
+    // your code .............
+}
+~~~
+
+And Foo has a field named "coordinates" , In mysql real table also has a coordinates column and type is Point.
+
+
+1. First create CoordinatesTrait
 ~~~php
 <?php
 
@@ -39,5 +53,63 @@ trait CoordinatesRecordTrait {
     }
 
 }
-
 ~~~
+
+2. create CoordinatesQueryTrait
+
+~~php
+<?php
+
+namespace common\models;
+use \yii\db\Expression;
+/**
+ * CoordinatesQueryTrait
+ *
+ * @author pigo
+ */
+trait CoordinatesQueryTrait {
+    public function latlong($fieldName) {
+        $this->addSelect(new Expression("ST_X([[{$fieldName}]]) as latitude"));
+        $this->addSelect(new Expression("ST_Y([[{$fieldName}]]) as longitude"));
+        return $this;
+    }
+}
+~~~
+
+3. add CoordinatesRecordTrait to your Foo class
+
+~~~php
+class Foo extends ActiveRecord {
+    use CoordinatesRecordTrait;
+    // your code .............
+}
+~~~
+
+4. if you have a FooQuery (ActiveQuery) class , add CoordinatesQueryTrait to FooQuery
+
+~~~php
+class Foo extends ActiveRecord {
+    use CoordinatesQueryTrait;
+    // your code .............
+}
+~~~
+
+Thats all ... when you find records via Foo::find() , you can get latitude and longitude easily.
+
+~~php
+<?php
+
+    // not use latlong()
+    $model1 = Foo::find()->latlong('coordinates')->where("id=:id" , ['id'=>$id])->one();
+    echo $model1->coordinates;
+    // you will get mysql BLOB string
+
+    // when use latlong()
+    $model2 = Foo::find()->latlong('coordinates')->where("id=:id" , ['id'=>$id])->one();
+    echo $model2->coordinates;
+    // you will get result like "25.040369020430944,121.5122790711639" 
+~~~
+
+
+    
+
