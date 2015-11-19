@@ -87,7 +87,7 @@ class Foo extends ActiveRecord {
 ### 4. if you have a FooQuery (ActiveQuery) class , add CoordinatesQueryTrait to FooQuery
 
 ~~~php
-class Foo extends ActiveRecord {
+class Foo extends ActiveQuery {
     use CoordinatesQueryTrait;
     // your code .............
 }
