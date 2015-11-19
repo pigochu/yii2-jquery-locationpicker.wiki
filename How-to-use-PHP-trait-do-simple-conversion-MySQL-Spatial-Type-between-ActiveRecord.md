@@ -100,13 +100,17 @@ Thats all ... when you find records via Foo::find() , you can get latitude and l
 
     // not use latlong()
     $model1 = Foo::find()->where("id=:id" , ['id'=>$id])->one();
-    echo $model1->coordinates;
+    var_dump($model1->coordinates);
     // you will get mysql BLOB string , but how to display it ??
 
     // when use latlong()
     $model2 = Foo::find()->latlong('coordinates')->where("id=:id" , ['id'=>$id])->one();
-    echo $model2->coordinates;
+    var_dump($model2->coordinates);
     // you will get result like "25.040369020430944,121.5122790711639" 
+
+    // you can also get latitude and longitude directly
+    var_dump($model2->latitude);
+    var_dump($model2->longitude);
 ~~~
 
 
