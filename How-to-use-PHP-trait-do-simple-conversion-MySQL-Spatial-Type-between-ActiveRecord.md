@@ -34,6 +34,7 @@ trait CoordinatesRecordTrait {
     
     public function beforeSave($insert) {
         if (parent::beforeSave($insert)) {
+            $this->_strCoordinates = $this->coordinates;
             list($latitude , $longitude) = explode(',' , $this->coordinates);
             $this->coordinates = new Expression("point({$latitude},{$longitude})");
             return true;
@@ -45,6 +46,9 @@ trait CoordinatesRecordTrait {
     public function afterSave ($insert, $changedAttributes) {
         parent::afterSave($insert, $changedAttributes);
         $this->coordinates = $this->_strCoordinates;
+        list($latitude , $longitude) = explode(',' , $this->coordinates);
+        $this->latitude = $latitude;
+        $this->longitude = $longitude;
     }
     
     public function afterFind() {
